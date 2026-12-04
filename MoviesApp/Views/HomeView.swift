@@ -63,10 +63,9 @@ struct HomeView: View {
                         case .error(let error):
                             VStack(spacing: 0) {
                                 headerView
-                                ContentUnavailableView(
-                                    "Connection Error",
-                                    systemImage: "wifi.exclamationmark",
-                                    description: Text(error.localizedDescription)
+                                ErrorStateView(
+                                    title: "Connection Error",
+                                    message: error.localizedDescription
                                 )
                             }
                         }

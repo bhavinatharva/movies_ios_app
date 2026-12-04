@@ -39,21 +39,20 @@ struct SearchView: View {
                 
                 ScrollView {
                     if let error = searchViewModel.errorMessage {
-                        ContentUnavailableView("Search Error", systemImage: "exclamationmark.magnifyingglass", description: Text(error))
+                        ErrorStateView(title: "Search Error", message: error)
                     } else if isIPTVActive && searchText.isEmpty {
-                        // Empty/Start state description for IPTV search
-                        ContentUnavailableView {
-                            Label("Search Content", systemImage: "magnifyingglass")
-                        } description: {
-                            Text("Find Live TV channels, movies, and series from your playlist instantly.")
-                        }
+                        EmptyStateView(
+                            icon: "magnifyingglass",
+                            title: "Search Content",
+                            message: "Find Live TV channels, movies, and series from your playlist instantly."
+                        )
                         .padding(.top, 60)
                     } else if isIPTVActive && searchViewModel.iptvResults.isEmpty && !searchText.isEmpty {
-                        ContentUnavailableView {
-                            Label("No Matches Found", systemImage: "magnifyingglass")
-                        } description: {
-                            Text("No Live TV, Movies, or Series matching '\(searchText)' in your loaded playlist.")
-                        }
+                        EmptyStateView(
+                            icon: "magnifyingglass",
+                            title: "No Matches Found",
+                            message: "No Live TV, Movies, or Series matching '\(searchText)' in your loaded playlist."
+                        )
                         .padding(.top, 60)
                     } else {
                         // Render Grid View

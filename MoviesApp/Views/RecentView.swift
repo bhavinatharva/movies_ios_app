@@ -36,10 +36,10 @@ struct RecentView: View {
                 Color.appBackground.ignoresSafeArea()
                 
                 if userDataManager.recentlyWatched.isEmpty {
-                    ContentUnavailableView(
-                        "No Recent Channels",
-                        systemImage: "clock.badge.exclamationmark",
-                        description: Text("Channels you watch will appear here so you can quickly jump back in.")
+                    EmptyStateView(
+                        icon: "clock.badge.exclamationmark",
+                        title: "No Recent Channels",
+                        message: "Channels you watch will appear here so you can quickly jump back in."
                     )
                 } else {
                     ScrollView {
