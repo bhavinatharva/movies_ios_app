@@ -20,6 +20,7 @@ struct IPTVContentDetector {
         if ext == "flv" { return .flv }
         if ext == "wmv" { return .wmv }
         if ext == "mov" { return .mov }
+        if ext == "m4v" { return .m4v }
         
         // If extension is not definitive, do a HEAD request to check Content-Type
         var request = URLRequest(url: url)
@@ -40,6 +41,10 @@ struct IPTVContentDetector {
                     return .ts
                 } else if contentType.contains("video/mp4") {
                     return .mp4
+                } else if contentType.contains("video/x-m4v") {
+                    return .m4v
+                } else if contentType.contains("video/quicktime") {
+                    return .mov
                 } else if contentType.contains("video/x-matroska") {
                     return .mkv
                 }

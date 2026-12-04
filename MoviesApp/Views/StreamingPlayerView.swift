@@ -123,6 +123,22 @@ struct StreamingPlayerView: View {
                     .ignoresSafeArea()
             }
             
+            // Buffering / Connecting Indicator
+            if playerManager.isBuffering && playerManager.playbackError == nil {
+                VStack(spacing: 12) {
+                    ProgressView()
+                        .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                        .scaleEffect(1.3)
+                    Text("Connecting...")
+                        .font(.caption)
+                        .foregroundColor(.white.opacity(0.85))
+                }
+                .padding(20)
+                .background(Color.black.opacity(0.55))
+                .cornerRadius(12)
+                .allowsHitTesting(false)
+            }
+            
             // 2. Invisible Gesture Zones
             if !isLocked {
                 GestureController(
