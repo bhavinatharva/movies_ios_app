@@ -273,15 +273,15 @@ struct LiveTVView: View {
     }
     
     private var loadingSkeletonView: some View {
-        VStack {
-            Spacer()
-            ProgressView("Loading...")
-                .controlSize(.large)
-                .tint(.accentColor)
-                .foregroundColor(.secondary)
-            Spacer()
+        ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 220), spacing: AppTheme.spacingMD)], spacing: AppTheme.spacingMD) {
+                ForEach(0..<12, id: \.self) { _ in
+                    LoadingSkeletonView(cornerRadius: AppTheme.radiusMedium)
+                        .aspectRatio(16/10, contentMode: .fit)
+                }
+            }
+            .padding(AppTheme.spacingMD)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
     
     private var emptyPlaylistView: some View {

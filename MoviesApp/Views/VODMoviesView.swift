@@ -173,15 +173,15 @@ struct VODMoviesView: View {
     
     @ViewBuilder
     private var skeletonView: some View {
-        VStack {
-            Spacer()
-            ProgressView("Loading...")
-                .controlSize(.large)
-                .tint(.accentColor)
-                .foregroundColor(.secondary)
-            Spacer()
+        ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 120, maximum: 180), spacing: AppTheme.spacingMD)], spacing: AppTheme.spacingMD) {
+                ForEach(0..<12, id: \.self) { _ in
+                    LoadingSkeletonView(cornerRadius: AppTheme.radiusMedium)
+                        .aspectRatio(2/3, contentMode: .fit)
+                }
+            }
+            .padding(AppTheme.spacingMD)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
     
     @ViewBuilder
