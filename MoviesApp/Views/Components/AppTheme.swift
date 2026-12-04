@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Centralized design tokens for consistent Apple-native dark cinema UI across iOS, iPadOS, and tvOS.
-enum AppTheme {
+enum DesignTokens {
     // MARK: - Colors
     static let background = Color.black
     static let surface = Color.white.opacity(0.06)

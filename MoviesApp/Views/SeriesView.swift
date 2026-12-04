@@ -174,13 +174,13 @@ struct SeriesView: View {
     @ViewBuilder
     private var skeletonView: some View {
         ScrollView {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 120, maximum: 180), spacing: AppTheme.spacingMD)], spacing: AppTheme.spacingMD) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 120, maximum: 180), spacing: DesignTokens.spacingMD)], spacing: DesignTokens.spacingMD) {
                 ForEach(0..<12, id: \.self) { _ in
-                    LoadingSkeletonView(cornerRadius: AppTheme.radiusMedium)
+                    LoadingSkeletonView(cornerRadius: DesignTokens.radiusMedium)
                         .aspectRatio(2/3, contentMode: .fit)
                 }
             }
-            .padding(AppTheme.spacingMD)
+            .padding(DesignTokens.spacingMD)
         }
     }
     

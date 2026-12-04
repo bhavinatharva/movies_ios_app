@@ -274,13 +274,13 @@ struct LiveTVView: View {
     
     private var loadingSkeletonView: some View {
         ScrollView {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 220), spacing: AppTheme.spacingMD)], spacing: AppTheme.spacingMD) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 220), spacing: DesignTokens.spacingMD)], spacing: DesignTokens.spacingMD) {
                 ForEach(0..<12, id: \.self) { _ in
-                    LoadingSkeletonView(cornerRadius: AppTheme.radiusMedium)
+                    LoadingSkeletonView(cornerRadius: DesignTokens.radiusMedium)
                         .aspectRatio(16/10, contentMode: .fit)
                 }
             }
-            .padding(AppTheme.spacingMD)
+            .padding(DesignTokens.spacingMD)
         }
     }
     

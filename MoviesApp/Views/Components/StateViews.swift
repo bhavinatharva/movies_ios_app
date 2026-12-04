@@ -2,13 +2,13 @@ import SwiftUI
 
 /// Lightweight shimmer skeleton placeholder for loading states across iOS, iPadOS, and tvOS.
 struct LoadingSkeletonView: View {
-    var cornerRadius: CGFloat = AppTheme.radiusMedium
+    var cornerRadius: CGFloat = DesignTokens.radiusMedium
     @State private var isAnimating = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     
     var body: some View {
         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-            .fill(AppTheme.surfaceElevated)
+            .fill(DesignTokens.surfaceElevated)
             .overlay(
                 GeometryReader { geo in
                     if !reduceMotion {
@@ -43,19 +43,19 @@ struct EmptyStateView: View {
     var action: (() -> Void)? = nil
     
     var body: some View {
-        VStack(spacing: AppTheme.spacingMD) {
+        VStack(spacing: DesignTokens.spacingMD) {
             Image(systemName: icon)
                 .font(.system(size: 44, weight: .light))
-                .foregroundColor(AppTheme.textTertiary)
+                .foregroundColor(DesignTokens.textTertiary)
             
             Text(title)
                 .font(.headline)
-                .foregroundColor(AppTheme.textPrimary)
+                .foregroundColor(DesignTokens.textPrimary)
                 .multilineTextAlignment(.center)
             
             Text(message)
                 .font(.subheadline)
-                .foregroundColor(AppTheme.textSecondary)
+                .foregroundColor(DesignTokens.textSecondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 340)
             
@@ -65,15 +65,15 @@ struct EmptyStateView: View {
                         .font(.subheadline.weight(.semibold))
                         .padding(.horizontal, 20)
                         .padding(.vertical, 10)
-                        .background(AppTheme.surfaceElevated)
-                        .foregroundColor(AppTheme.textPrimary)
+                        .background(DesignTokens.surfaceElevated)
+                        .foregroundColor(DesignTokens.textPrimary)
                         .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
-                .padding(.top, AppTheme.spacingXS)
+                .padding(.top, DesignTokens.spacingXS)
             }
         }
-        .padding(AppTheme.spacingXL)
+        .padding(DesignTokens.spacingXL)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
